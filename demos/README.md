@@ -1,20 +1,20 @@
 # Demos — Data Modeling & Transformation with dbt
 
-Short, instructor-led **demos** ("I do") on the **music-streaming** dataset. Each
-demo is a runnable walkthrough tied to **exactly one module**. Demos are a separate
-asset from the scripted code videos — they can sit alongside them on the same module.
+Short **demos** on the **music-streaming** dataset. Each demo walks through one
+topic from the course, and you can watch it in the video and then run the same
+steps yourself.
 
-Everything the demos reference lives in one real, runnable dbt project:
-[`streaming/`](streaming). A presenter can run any beat live.
+Everything the demos use lives in one real, runnable dbt project:
+[`streaming/`](streaming). You can run every step below on your own.
 
-The whole course uses **three distinct scenarios** so a learner never just copies
-an answer from the stage before:
+The course uses **three different scenarios**, so each stage gives you fresh
+practice instead of repeating the one before:
 
-| Stage | Experience | Scenario |
-|-------|-----------|----------|
-| **Demo** (I do) | watch | **Music streaming** — artists, tracks, streams, users |
-| **Exercise** (you do, answer key) | try with help | Library — books, loans, members, genres |
-| **Project** (you do, no key) | prove it | Retail — Brightly orders, customers, products |
+| Stage | What you do | Scenario |
+|-------|-------------|----------|
+| **Demo** | watch and follow along | **Music streaming**: artists, tracks, streams, users |
+| **Exercise** | try it, with a solution to check against | Library: books, loans, members, genres |
+| **Project** | show what you've learned | Retail: Brightly orders, customers, products |
 
 ## Run it
 
@@ -50,10 +50,10 @@ result is easy to read on screen.
 ---
 
 ## Demo 1 — Loading Streams & Counting Plays per Track
-**Module 3 · Getting Started with dbt**
+*Getting Started with dbt*
 
 1. **Tour the project.** Open `models/`, `seeds/`, `dbt_project.yml`.
-   *Point:* a dbt project is just SQL + YAML.
+   *Takeaway:* a dbt project is just SQL + YAML.
 2. **Load a seed.** Show `seeds/raw/raw_streams.csv`, run `dbt seed`.
 3. **A staging model.** Open `stg_streams.sql`; it reads with `source()`.
 4. **Use `ref()`.** Open `plays_per_track.sql` — it reads `ref('stg_tracks')` and
@@ -62,7 +62,7 @@ result is easy to read on screen.
 ---
 
 ## Demo 2 — Wiring Streams into a Layered Pipeline
-**Module 7 · Working with dbt DAGs**
+*Working with dbt DAGs*
 
 1. **Layers.** Show `staging → intermediate → marts`; each reads only from the layer
    below.
@@ -74,7 +74,7 @@ result is easy to read on screen.
 ---
 
 ## Demo 3 — Building a Streams Fact with a Running Play Count
-**Module 11 · Building Analytical Fact Models in dbt**
+*Building Analytical Fact Models in dbt*
 
 1. **Grain.** One row per stream — show `stg_streams`.
 2. **Keys + measures.** `fct_streams` with FKs (`track_id`, `user_id`) and measures
@@ -86,11 +86,11 @@ result is easy to read on screen.
 ---
 
 ## Demo 4 — Banding Listens & Counting Genres
-**Module 14 · Using Jinja in dbt**
+*Using Jinja in dbt*
 
 1. **A reusable macro.** Open `macros/bucket.sql` — it turns a number into labeled
    bands from a list of bounds and labels, generating a `case` ladder.
-   *Point:* write the banding rule once, reuse it on any number.
+   *Takeaway:* write the banding rule once, reuse it on any number.
 2. **Reuse on unrelated inputs.** Open `stream_listen_bands.sql`
    (`bucket('seconds_played', [60, 180], ['short', 'medium', 'long'])`) and
    `track_popularity.sql` (`bucket('count(s.stream_id)', [2, 4], ['niche', 'steady', 'hit'])`).
@@ -105,7 +105,7 @@ result is easy to read on screen.
 ---
 
 ## Demo 5 — Catching Bad Streams with Tests
-**Module 16 · Adding Tests to dbt Models**
+*Adding Tests to dbt Models*
 
 1. **Add generic tests.** In `schema.yml`: `unique` + `not_null` on `stream_id`,
    `accepted_values` on `device`, a `relationships` test (stream → track).
@@ -116,19 +116,9 @@ result is easy to read on screen.
 ---
 
 ## Demo 6 — Documenting the Streaming Project
-**Module 18 · Documenting dbt Projects**
+*Documenting dbt Projects*
 
 1. **Descriptions.** Model/column descriptions in `schema.yml`.
 2. **Doc block.** A `{% docs %}` block in `docs.md`, referenced with
    `{{ doc('stream_id') }}`.
 3. **Generate the site.** `dbt docs generate`, browse descriptions, open lineage.
-
----
-
-### Notes
-- **6 demos, one module each:** M3, M7, M11, M14, M16, M18.
-- Jinja spans two modules (M13 Building Dynamic Templates, M14 Using Jinja in dbt);
-  this set uses a single combined Jinja demo on M14, so M13 has no standalone demo.
-  Modules 5 (Structuring) and 9 (Business-Facing) aren't covered by a demo here either.
-- These are runnable walkthroughs to present or record from — no separate narration
-  scripts, no recorded audio.

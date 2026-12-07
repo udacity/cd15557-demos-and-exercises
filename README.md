@@ -1,55 +1,29 @@
-# Purpose of This Repo
+# Data Modeling and Transformation with dbt: Demos and Exercises
 
-This repo is the source of truth for all exercises in this course.
+This repository holds the demo project and the hands-on exercises for the course.
 
-> IMPORTANT!  Please remove these instructions before sharing this repo with learners.
+## What's here
 
-## Folder Structure
+- **`demos/streaming/`**: the music-streaming dbt project used in the demo videos. Run it yourself to follow along.
+- **One folder per exercise topic**, each with two subfolders:
+  - **`*-starter/`**: your starting point. Its `README.md` explains the scenario and your tasks.
+  - **`solution/`**: a complete, working version. Try the exercise on your own before you open it.
 
-This repo contains one folder for each module and each module folder contains subdirectories for exercises:
+Most exercises are small dbt projects built on a public-library dataset (books, loans, and genres). The dynamic templates exercise uses plain Python and Jinja instead of dbt.
+
+## Running the exercises
+
+The workspace already has dbt and a local DuckDB database set up, so you don't need to install or configure anything.
+
+Open a terminal, move into the folder you want to work in, and follow its `README.md`. For a dbt project, that usually starts with:
 
 ```bash
-module-#-name/
-├── exercise-name-starter/
-│   └── README.md
-└── solution/
-    └── .gitkeep
+dbt seed   # load the raw CSV files
+dbt run    # build the models
 ```
 
-- `exercise-name-starter/` - Contains the starter files and instructions for the exercise (README.md template provided)
-- `solution/` - Contains the solution files for the exercise.
+Run dbt commands from inside the starter, solution, or demo folder, because each one is its own dbt project.
 
-> **Note:** The `.gitkeep` file in the solution folder preserves the directory structure in the repository when the folder is empty. It should be removed when one or more solution files have been added to this folder.
+## License
 
-Eight module folders have been provided as a template; However, you may need to add more or possibly use less than eight depending on what is needed. If you require an additional module folder, you can make a copy of an existing folder and paste it into the root directory.
-
-As you build the exercises, the module and exercise folder names should be changed to reflect the content e.g.,
-
-- python-basics/simple-calculator-starter
-- object-oriented/classes-vs-instances-starter
-- web-development/simple-api-starter
-- error-handling/try-catch-practice-starter
-- ai-agents/fact-checker-agent-starter
-
-> ⚠️ **DO NOT NUMBER the exercises!**
-> Our modular content may be used in more than one program where the order and number of exercises may differ from the order and number in the primary build.
-
-## Resources for Building Exercises
-
-The [Exercise Creation Resources](Exercise%20Creation%20Resources/) folder contains essential guidelines and standards for creating high-quality, accessible, and engaging exercises. These resources ensure consistency and help you follow best practices when developing course content.
-
-### [Exercise Guidance.md](Exercise%20Creation%20Resources/Exercise%20Guidance.md)
-
-Comprehensive guide covering exercise design principles, instruction writing, starter and solution code best practices, and requirements for solution videos and text. This is your primary resource for understanding what makes an effective exercise.
-
-### [Accessibility Standards.md](Exercise%20Creation%20Resources/Accessibility%20Standards.md)
-
-Details the WCAG 2.1 AA accessibility standards that all content must meet, including guidelines for headings, alt text, hyperlinks, color contrast, and avoiding images of text. Ensures exercises are accessible to all learners regardless of their abilities or use of assistive technology.
-
-### [Real-World Content Guidelines.md](Exercise%20Creation%20Resources/Real-World%20Content%20Guidelines.md)
-
-Guidelines for using real-world examples, company logos, trademarks, and references to people and organizations in exercises. Covers when it's appropriate to use actual brands versus creating fictitious examples and how to avoid legal and ethical issues.
-
-### [Third Party Images and Datasets.md](Exercise%20Creation%20Resources/Third%20Party%20Images%20and%20Datasets.md)
-
-Requirements for using third-party content including licensing requirements (Creative Commons, public domain), attribution standards, and approved sources for images, coding libraries, and datasets. Lists acceptable and unacceptable license types for commercial educational use.
+See [LICENSE.md](LICENSE.md).

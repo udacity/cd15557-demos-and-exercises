@@ -35,7 +35,7 @@ Reference the upstream model with `ref()`.
 count(*) over (partition by book_id order by loan_date, loan_id) as book_loans_to_date
 ```
 
-`partition by book_id` restarts the count for each book, and `order by loan_date` makes it a *running* count: for each loan, how many times that book had been loaned up to and including this one. (This is the same running-total pattern the course project uses for running revenue.)
+`partition by book_id` restarts the count for each book, and `order by loan_date` makes it a *running* count: for each loan, how many times that book had been loaned up to and including this one. The same pattern produces any running total, such as cumulative sales or sign-ups.
 
 ## How to run
 

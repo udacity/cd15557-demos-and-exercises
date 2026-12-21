@@ -18,5 +18,3 @@ models:
       +tags: ['staging']
     intermediate:
       +materialized: view
-    marts:
-      +materialized: table

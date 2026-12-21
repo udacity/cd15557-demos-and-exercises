@@ -15,6 +15,11 @@
 --   * Use coalesce(...) so books with no loans show 0, not null.
 --
 -- Reference upstream models with ref().
+--
+-- Also materialize this mart as a table. Marts now default to views, but a
+-- business-facing table that analysts and BI tools query often should be a
+-- table. Add a config() block at the top of the model (see the README for the
+-- exact syntax).
 
 -- Placeholder so the starter runs before you begin. Replace it with your model.
 select 1 as placeholder

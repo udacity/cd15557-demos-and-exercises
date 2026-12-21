@@ -28,8 +28,9 @@ select
 from {{ source('library', 'raw_loans') }}
 ```
 
-One macro, called on two columns. `return_date` comes back `NULL` for the four
-loans that are still out (loan_ids 102, 105, 107, 109).
+One macro, called on two columns. `return_date` comes back `NULL` for the two
+loans still out (102, 105) and the two messy rows `clean_date()` rescued (107,
+109).
 
 ## 3. The grain toggle — `models/marts/loans_per_period.sql`
 

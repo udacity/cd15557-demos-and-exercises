@@ -22,6 +22,12 @@ It should have **one row per book, including books that were never loaned**, wit
 | `times_loaned` | How many times the book was loaned (`0` if never) |
 | `copies_on_loan` | Loans not yet returned (`return_date` is null) |
 
+Then **materialize the mart as a table**. Marts default to views, but a business-facing table that analysts and BI tools query often should be a table so reads are fast. Add a `config()` block at the top of the model:
+
+```sql
+{{ config(materialized='table') }}
+```
+
 Tips:
 - Start from `stg_books` so every book shows up, then `LEFT JOIN` the rest.
 - Aggregate loans from `int_book_loans` per `book_id`.
@@ -39,3 +45,5 @@ dbt show --select book_summary --limit 10
 The leading `+` builds `book_summary` together with everything upstream of it (its staging and intermediate models), so it works from a fresh database. Without the `+`, dbt tries to build only `book_summary` and fails because the staging models it reads don't exist yet.
 
 `dbt show` previews the rows. You should see all 6 books, including ones never loaned (they read `0`). A plain preview truncates wide tables, so add `--output json` if you want to see every column.
+
+Check your materialization in the `dbt run` output. It should report `book_summary` as a **table** model, and the final summary line should read `1 table model, 4 view models`. If it reads `5 view models` instead, your `config()` block isn't being picked up.

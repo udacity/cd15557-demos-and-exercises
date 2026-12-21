@@ -51,11 +51,11 @@ dbt run --select loans_per_period --vars 'loan_period: week'
 ```bash
 dbt seed
 dbt run
-dbt show --select stg_loans
+dbt show --select stg_loans --limit 10
 dbt show --select loans_per_period
 ```
 
-In `stg_loans`, the deliberately-messy `return_date` values come out as `NULL`, not errors - that is `clean_date()` at work. (A plain `cast(... as date)` would make `dbt run` fail on them.)
+In `stg_loans`, the deliberately-messy `return_date` values come out as `NULL`, not errors - that is `clean_date()` at work. (A plain `cast(... as date)` would make `dbt show` fail on them.)
 
 With the default grain you'll get **one January row (10 loans)**. Re-run with the
 weekly grain and show it again to see it split into weeks (3, 3, 3, 1):

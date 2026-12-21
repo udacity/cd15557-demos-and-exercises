@@ -12,7 +12,7 @@ Run it:
 python render.py
 ```
 
-It writes three files to `output/`.
+It writes four files to `output/`.
 
 ## Where each concept lives
 
@@ -76,9 +76,12 @@ branches:
 
 - `output/overdue_loans.html` — 4 loans; "Dune" (12 days) and "The Pragmatic
   Programmer" (3 days) show a fine, the other two read "on time".
-- `output/loans_query.sql` — includes `where genre = 'Science Fiction'`. Pass
-  `genre=None` in `render.py` and the `where` line disappears, with no blank line
-  left behind (that is `trim_blocks`/`lstrip_blocks` at work).
+- `output/loans_query.sql` — a genre was passed, so it includes
+  `where genre = 'Science Fiction'`.
+- `output/loans_query_all.sql` — the same template rendered with no genre: the
+  `{% if genre %}` guard drops the `where` line entirely, leaving an all-loans
+  query with no blank line left behind (that is `trim_blocks`/`lstrip_blocks` at
+  work). Comparing the two query files is how you confirm the conditional works.
 - `output/branches.yml` — three branches with lower-cased slugs.
 
 ## The takeaway

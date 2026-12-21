@@ -1,8 +1,5 @@
--- Solution: models/marts/book_loan_counts.sql
 -- One row per book with its total number of loans.
--- Materialized as a table (overrides the folder default just to show config()).
-
-{{ config(materialized='table') }}
+-- Materialized as a table via the marts folder default in dbt_project.yml.
 
 select
     b.book_id,

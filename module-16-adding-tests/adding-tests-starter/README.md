@@ -28,4 +28,20 @@ dbt run
 dbt test
 ```
 
-All tests should **pass** against the provided data. To see a test fail on purpose, temporarily add a value like `'Poetry'` to a book's genre in the seed, then put it back.
+All tests should **pass** against the provided data.
+
+To see a test fail on purpose, change a book's `genre` in `seeds/raw/raw_books.csv` to something not in the allowed list, like `Poetry`, then re-seed and re-test:
+
+```bash
+dbt seed
+dbt test
+```
+
+The `accepted_values` test now fails. Change the genre back and re-seed once more to restore:
+
+```bash
+dbt seed
+dbt test
+```
+
+The `dbt seed` step is essential: editing the CSV doesn't change the database until you re-seed, so without it `dbt test` would keep checking the old data and nothing would fail.

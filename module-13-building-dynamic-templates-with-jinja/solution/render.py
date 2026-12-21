@@ -57,8 +57,18 @@ out.mkdir(exist_ok=True)
     env.get_template("query.sql").render(genre="Science Fiction")
 )
 
+# Same template, no genre. With the {% if genre %} guard in place, the where
+# clause disappears here, giving an "all loans" query. This is how you can see
+# the conditional actually working: compare loans_query.sql with this file.
+(out / "loans_query_all.sql").write_text(
+    env.get_template("query.sql").render()
+)
+
 (out / "branches.yml").write_text(
     env.get_template("config.yml").render(library_name=library_name, branches=branches)
 )
 
-print("Rendered 3 files to output/: overdue_loans.html, loans_query.sql, branches.yml")
+print(
+    "Rendered 4 files to output/: overdue_loans.html, "
+    "loans_query.sql, loans_query_all.sql, branches.yml"
+)

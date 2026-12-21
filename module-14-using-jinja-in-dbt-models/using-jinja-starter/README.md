@@ -15,7 +15,10 @@ it, and then build a report whose time grain you can change at run time.
 
 Seeds, sources, the staging models, and `int_book_loans` (one row per loan, with
 the book's `genre` and the loan dates). `dbt_project.yml` loads `loan_date` and
-`return_date` as text on purpose, so they genuinely need cleaning.
+`return_date` as text on purpose, so they genuinely need cleaning. A couple of
+`return_date` values are deliberately messy - a whitespace-only entry and an
+impossible date (`2026-02-30`) - so a plain `cast(... as date)` would crash on
+them. Handling those cleanly is exactly what `clean_date()` is for.
 
 ## Your tasks
 
@@ -48,8 +51,20 @@ dbt run --select loans_per_period --vars 'loan_period: week'
 ```bash
 dbt seed
 dbt run
+dbt show --select stg_loans
+dbt show --select loans_per_period
 ```
 
-With the default grain you'll get **one January row (10 loans)**. Re-run with
-`--vars 'loan_period: week'` and it splits into weeks (3, 3, 3, 1). Use
-`dbt compile --select loans_per_period` to see the `var()` dropped into real SQL.
+In `stg_loans`, the deliberately-messy `return_date` values come out as `NULL`, not errors - that is `clean_date()` at work. (A plain `cast(... as date)` would make `dbt run` fail on them.)
+
+With the default grain you'll get **one January row (10 loans)**. Re-run with the
+weekly grain and show it again to see it split into weeks (3, 3, 3, 1):
+
+```bash
+dbt run --vars 'loan_period: week'
+dbt show --select loans_per_period --vars 'loan_period: week'
+```
+
+Pass `--vars` to `dbt show` as well: `dbt show` recompiles the model with the default grain, so without it you'd see the monthly row again even right after the weekly run.
+
+Use `dbt compile --select loans_per_period` to see the `var()` dropped into real SQL.

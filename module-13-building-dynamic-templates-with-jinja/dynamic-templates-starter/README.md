@@ -33,6 +33,9 @@ Each task is one Jinja concept. Edit the file named, then re-run `python render.
    fine (`{{ loan.days_overdue | fine }}`); the rest show "on time".
 3. **A conditional in SQL** — in `templates/query.sql`, wrap the `where` line in
    `{% if genre %} ... {% endif %}` so it only appears when a genre is passed.
+   `render.py` renders this template twice: `output/loans_query.sql` is passed a
+   genre (the `where` stays), and `output/loans_query_all.sql` is passed none (the
+   `where` should vanish). Compare the two to confirm your guard works.
 4. **A loop in YAML** — in `templates/config.yml`, loop over `branches` to emit a
    `name`/`slug` pair per branch, lower-casing the slug with the `lower` filter.
 
@@ -42,7 +45,7 @@ Each task is one Jinja concept. Edit the file named, then re-run `python render.
 python render.py
 ```
 
-Open the three files in `output/` and check them. See the solution's README for
+Open the four files in `output/` and check them. See the solution's README for
 the expected result.
 
 ## Why this matters beyond this exercise

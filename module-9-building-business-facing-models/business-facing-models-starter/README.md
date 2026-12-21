@@ -32,7 +32,10 @@ Tips:
 
 ```bash
 dbt seed
-dbt run --select book_summary
+dbt run --select +book_summary
+dbt show --select book_summary --limit 10
 ```
 
-`dbt run --select +book_summary` builds it together with everything upstream.
+The leading `+` builds `book_summary` together with everything upstream of it (its staging and intermediate models), so it works from a fresh database. Without the `+`, dbt tries to build only `book_summary` and fails because the staging models it reads don't exist yet.
+
+`dbt show` previews the rows. You should see all 6 books, including ones never loaned (they read `0`). A plain preview truncates wide tables, so add `--output json` if you want to see every column.

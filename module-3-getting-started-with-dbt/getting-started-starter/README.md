@@ -25,16 +25,15 @@ dbt run
 
 2. **Build the mart.** In `models/marts/book_loan_counts.sql`, use `ref()` to read from `stg_books` and `stg_loans`, and return one row per book with `book_id`, `title`, and `times_loaned`. Keep books that have never been loaned (a `LEFT JOIN` from books to loans).
 
-3. **Set the materialization.** Make `book_loan_counts` a **table** by adding a `config(materialized='table')` block at the top of the model. (Staging models are already views by default.)
-
-4. **Run it.** Build your models and check the results:
+3. **Run it.** Build your models, then look at the rows your mart produced:
 
 ```bash
 dbt run
+dbt show --select book_loan_counts --limit 10
 ```
 
 ## What "done" looks like
 
 - `dbt run` completes with no errors and builds three models: `stg_books`, `stg_loans`, and `book_loan_counts`.
 - `stg_books` and `stg_loans` are **views**; `book_loan_counts` is a **table**.
-- `book_loan_counts` has one row per book, and the loan counts match the raw data (for example, "The Silent Library" was loaned 3 times).
+- `book_loan_counts` has **6 rows, one per book** in `raw_books.csv`. The loan counts match the raw data: for example, "The Silent Library" was loaned 3 times, and "Midnight Trains" was never loaned, so it shows **0** (not 1, and not missing).

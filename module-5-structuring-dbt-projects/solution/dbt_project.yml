@@ -16,4 +16,5 @@ models:
   library:
     staging:
       +materialized: view
-      # TODO (Task 3): tag the staging models so they can be selected as a group.
+      # Tag the staging models so they can be selected as a group (dbt ls --select tag:staging).
+      +tags: ['staging']

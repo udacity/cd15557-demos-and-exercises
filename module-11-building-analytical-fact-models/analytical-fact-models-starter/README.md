@@ -41,7 +41,12 @@ count(*) over (partition by book_id order by loan_date, loan_id) as book_loans_t
 
 ```bash
 dbt seed
-dbt run --select fct_loans
+dbt run --select +fct_loans
+dbt show --select fct_loans --limit 10 --output json
 ```
+
+The leading `+` builds `fct_loans` together with everything upstream of it (the `stg_loans` view it reads), so it works from a fresh database. Without the `+`, dbt tries to build only `fct_loans` and fails because `stg_loans` doesn't exist yet.
+
+`dbt show` previews the rows. Use `--output json` here so the measures (`loan_duration_days`, `is_returned`, `book_loans_to_date`) aren't truncated out of a plain preview.
 
 Because it's a fact table at loan grain, a later analysis can simply `group by book_id` (or `member_id`) and sum the measures, with no reshaping needed.

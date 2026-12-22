@@ -1,4 +1,9 @@
 -- Solution: models/marts/book_summary.sql
+
+-- Materialize this mart as a table. Analysts and BI tools query it often, so a
+-- table gives them fast reads instead of recomputing the view every time.
+{{ config(materialized='table') }}
+
 with loan_stats as (
     select
         book_id,

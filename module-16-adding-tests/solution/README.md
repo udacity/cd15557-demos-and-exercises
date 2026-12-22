@@ -21,4 +21,5 @@ Done. PASS=6 WARN=0 ERROR=0 SKIP=0 TOTAL=6
 loan_id not_null + book_id relationships.)
 
 To watch a test *fail*, change a genre in `seeds/raw/raw_books.csv` to something
-like `Poetry`, re-run `dbt seed` and `dbt test`, then change it back.
+like `Poetry`, then re-run `dbt seed` and `dbt test` (the re-seed is what loads
+the edit into the database). Change it back and re-seed once more to restore.

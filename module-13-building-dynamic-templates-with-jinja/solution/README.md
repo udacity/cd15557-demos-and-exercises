@@ -25,7 +25,7 @@ It writes four files to `output/`.
 
 ## Completed templates
 
-**`templates/report.html`** — extends the base, overrides its blocks, loops the
+**`templates/report.html`**: extends the base, overrides its blocks, loops the
 loans, branches on overdue vs. on time, and formats the fine with the custom filter:
 
 ```html
@@ -50,7 +50,7 @@ loans, branches on overdue vs. on time, and formats the fine with the custom fil
 {% endblock %}
 ```
 
-**`templates/query.sql`** — the `where` clause only appears when a genre is passed:
+**`templates/query.sql`**: the `where` clause only appears when a genre is passed:
 
 ```sql
 select title, borrower, days_overdue
@@ -61,7 +61,7 @@ where genre = '{{ genre }}'
 order by days_overdue desc
 ```
 
-**`templates/config.yml`** — one entry per branch, slug lower-cased with a filter:
+**`templates/config.yml`**: one entry per branch, slug lower-cased with a filter:
 
 ```yaml
 library: {{ library_name }}
@@ -74,15 +74,15 @@ branches:
 
 ## Expected output
 
-- `output/overdue_loans.html` — 4 loans; "Dune" (12 days) and "The Pragmatic
+- `output/overdue_loans.html`: 4 loans; "Dune" (12 days) and "The Pragmatic
   Programmer" (3 days) show a fine, the other two read "on time".
-- `output/loans_query.sql` — a genre was passed, so it includes
+- `output/loans_query.sql`: a genre was passed, so it includes
   `where genre = 'Science Fiction'`.
-- `output/loans_query_all.sql` — the same template rendered with no genre: the
+- `output/loans_query_all.sql`: the same template rendered with no genre: the
   `{% if genre %}` guard drops the `where` line entirely, leaving an all-loans
   query with no blank line left behind (that is `trim_blocks`/`lstrip_blocks` at
   work). Comparing the two query files is how you confirm the conditional works.
-- `output/branches.yml` — three branches with lower-cased slugs.
+- `output/branches.yml`: three branches with lower-cased slugs.
 
 ## The takeaway
 

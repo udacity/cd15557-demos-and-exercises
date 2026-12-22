@@ -4,7 +4,7 @@
 Two uses of Jinja in dbt: a **macro** (reusable logic) and **in-model Jinja**
 (`var()` driving the SQL at run time).
 
-## 1. The macro — `macros/clean_date.sql`
+## 1. The macro: `macros/clean_date.sql`
 
 ```sql
 {% macro clean_date(column) %}
@@ -16,7 +16,7 @@ Two uses of Jinja in dbt: a **macro** (reusable logic) and **in-model Jinja**
 return date), and `try_cast(... as date)` returns `NULL` instead of erroring on a
 bad value. Written once, used anywhere a text date needs cleaning.
 
-## 2. Reusing it — `models/staging/stg_loans.sql`
+## 2. Reusing it: `models/staging/stg_loans.sql`
 
 ```sql
 select
@@ -32,7 +32,7 @@ One macro, called on two columns. `return_date` comes back `NULL` for the two
 loans still out (102, 105) and the two messy rows `clean_date()` rescued (107,
 109).
 
-## 3. The grain toggle — `models/marts/loans_per_period.sql`
+## 3. The grain toggle: `models/marts/loans_per_period.sql`
 
 ```sql
 select
